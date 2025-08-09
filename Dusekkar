@@ -1,0 +1,88 @@
+-- Garou Moveset Script by Sparky
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local hum = char:WaitForChild("Humanoid")
+local mouse = player:GetMouse()
+local cooldowns = {Strike = false, Barrage = false, Counter = false}
+
+-- Sound helper
+local function playSound(id, volume)
+    local s = Instance.new("Sound", char.Head)
+    s.SoundId = "rbxassetid://" .. id
+    s.Volume = volume or 1
+    s:Play()
+    game.Debris:AddItem(s, 3)
+end
+
+-- Effect helper
+local function punchEffect()
+    local p = Instance.new("Part", workspace)
+    p.Size = Vector3.new(1,1,1)
+    p.Position = char.Head.Position + Vector3.new(0,2,0)
+    p.Anchored = true
+    p.BrickColor = BrickColor.new("Really red")
+    p.Material = Enum.Material.Neon
+    game.Debris:AddItem(p, 0.3)
+end
+
+-- Move 1: Savage Strike
+local function savageStrike()
+    if cooldowns.Strike then return end
+    cooldowns.Strike = true
+    hum:LoadAnimation(script.StrikeAnim):Play()
+    playSound("9118823106", 1) -- Garou grunt
+    punchEffect()
+    -- Damage logic here
+    wait(3)
+    cooldowns.Strike = false
+end
+
+-- Move 2: Flowing Barrage
+local function flowingBarrage()
+    if cooldowns.Barrage then return end
+    cooldowns.Barrage = true
+    playSound("9118823106", 0.8)
+    for i = 1, 5 do
+        hum:LoadAnimation(script.BarrageAnim):Play()
+        punchEffect()
+        wait(0.2)
+    end
+    wait(5)
+    cooldowns.Barrage = false
+end
+
+-- Move 3: Adaptive Counter
+local function adaptiveCounter()
+    if cooldowns.Counter then return end
+    cooldowns.Counter = true
+    playSound("9118823106", 1)
+    hum:LoadAnimation(script.CounterAnim):Play()
+    -- Counter logic placeholder
+    wait(6)
+    cooldowns.Counter = false
+end
+
+-- Keybinds
+mouse.KeyDown:Connect(function(key)
+    key = key:lower()
+    if key == "z" then savageStrike()
+    elseif key == "x" then flowingBarrage()
+    elseif key == "c" then adaptiveCounter()
+    end
+end)
+
+-- Animations (placeholders)
+local strikeAnim = Instance.new("Animation")
+strikeAnim.AnimationId = "rbxassetid://12345678"
+strikeAnim.Name = "StrikeAnim"
+strikeAnim.Parent = script
+
+local barrageAnim = Instance.new("Animation")
+barrageAnim.AnimationId = "rbxassetid://23456789"
+barrageAnim.Name = "BarrageAnim"
+barrageAnim.Parent = script
+
+local counterAnim = Instance.new("Animation")
+counterAnim.AnimationId = "rbxassetid://34567890"
+counterAnim.Name = "CounterAnim"
+counterAnim.Parent = script
